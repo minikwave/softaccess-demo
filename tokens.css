@@ -1,0 +1,22 @@
+/* Soft operator system v2 — semantic roles, not a marketing theme. */
+@font-face{font-family:Pretendard;src:url('./fonts/Pretendard-Regular.subset.woff2') format('woff2');font-weight:100 549;font-display:swap}
+@font-face{font-family:Pretendard;src:url('./fonts/Pretendard-Bold.subset.woff2') format('woff2');font-weight:550 900;font-display:swap}
+:root{--op-canvas:#101114;--op-sidebar:#141519;--op-surface:#181a1e;--op-raised:#202227;--op-line:#30333a;--op-text:#f0f1f3;--op-muted:#a4a8b2;--op-subtle:#777d88;--op-accent:#ffab72;--op-action:#ff984f;--op-action-ink:#23150e;--op-success:#77d9aa;--op-warning:#f0c47e;--op-error:#ff9d9d;--op-focus:#ffb98b;--op-font:Pretendard,Inter,"Segoe UI","Malgun Gothic",system-ui,sans-serif;--op-mono:"SFMono-Regular",Consolas,monospace;--op-radius:10px;--op-space:4px;--op-side:230px;color-scheme:dark}
+:root[data-product="access"],:root .op-access{--op-accent:#5de4ba;--op-action:#39ebba;--op-action-ink:#09251d;--op-focus:#84ecd3}
+:root[data-theme="light"]{--op-canvas:#f7f8fa;--op-sidebar:#f0f1f4;--op-surface:#fff;--op-raised:#eceef2;--op-line:#cbd0d9;--op-text:#20242d;--op-muted:#515b6b;--op-subtle:#616b79;--op-accent:#88400d;--op-action:#a44d10;--op-action-ink:#fff;--op-success:#176746;--op-warning:#80520e;--op-error:#a23838;--op-focus:#a44d10;color-scheme:light}
+:root[data-theme="light"][data-product="access"],:root[data-theme="light"] .op-access{--op-accent:#086b52;--op-action:#08775b;--op-action-ink:#fff;--op-focus:#08775b}
+.op-title{font:750 clamp(24px,3vw,32px)/1.15 var(--op-font);letter-spacing:-.045em;margin:0}
+.op-label{font-size:12px;font-weight:650;color:var(--op-muted);letter-spacing:.02em}
+.op-muted{color:var(--op-muted)}.op-number{font-variant-numeric:tabular-nums}
+.op-card{background:var(--op-surface);border:1px solid var(--op-line);border-radius:var(--op-radius);padding:18px;min-width:0}
+.op-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px;border-radius:8px;border:1px solid var(--op-line);background:var(--op-surface);color:var(--op-text);font:650 14px/1.35 var(--op-font);text-decoration:none;cursor:pointer}
+.op-button:hover{background:var(--op-raised)}.op-button.primary{color:var(--op-action-ink);background:var(--op-action);border-color:var(--op-action)}
+.op-button:disabled{opacity:.5;cursor:not-allowed}.op-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--op-muted)}
+.op-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.op-status[data-state="ready"]{color:var(--op-success)}.op-status[data-state="review"]{color:var(--op-warning)}.op-status[data-state="blocked"]{color:var(--op-error)}
+.op-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.op-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.op-table-wrap{overflow:auto;border:1px solid var(--op-line);border-radius:var(--op-radius)}.op-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}.op-table th,.op-table td{padding:13px 16px;border-bottom:1px solid var(--op-line);vertical-align:middle}.op-table th{font-size:12px;font-weight:650;color:var(--op-muted);background:var(--op-surface)}.op-table tr:last-child td{border-bottom:0}
+.op-list{display:grid;gap:0;border:1px solid var(--op-line);border-radius:var(--op-radius);overflow:hidden}.op-list>a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:64px;padding:13px 16px;text-decoration:none;color:var(--op-text);border-bottom:1px solid var(--op-line)}.op-list>a:last-child{border-bottom:0}.op-list>a:hover{background:var(--op-surface)}.op-list small{display:block;margin-top:3px;color:var(--op-muted)}
+.op-action-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.op-section{margin:26px 0}.op-section h2{font-size:17px;letter-spacing:-.025em;margin:0 0 11px}
+:where(.op-button,.op-list a,.op-nav a):focus-visible{outline:3px solid var(--op-focus);outline-offset:3px}
+@media(max-width:760px){.op-grid,.op-grid.three{grid-template-columns:1fr}.op-card{padding:15px}.op-button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-product="access">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="개발 작업의 실행 경로와 비용 보호 규칙을 브라우저에서 합성 데이터로 검증합니다.">
+  <title>SoftAccess · 통합 검토실</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./review.css">
+  <script defer src="./cases.js"></script>
+  <script defer src="./rules.js"></script>
+  <script defer src="./review.js"></script>
+</head>
+<body>
+<header><div class="shell bar">
+  <a class="brand" href="#top"><img src="./logo.svg" height="35" width="35" alt="">SoftAccess</a>
+  <nav aria-label="검토실 메뉴"><a href="#routes">실행 경로</a><a href="#lab">검토 사례</a><a href="#scope">검증 범위</a></nav>
+  <span class="online">브라우저 전용</span>
+</div></header>
+<main class="shell" id="top">
+  <div class="intro spread">
+    <div><small>REVIEW STUDIO</small><h1>통합 검토실</h1><p>개발 세션에 맞는 검증을 고르고, 두 단계의 결과를 비교하세요.</p></div>
+    <button id="download" class="secondary" disabled>검증 기록 저장
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg>
+    </button>
+  </div>
+  <noscript>브라우저에서 JavaScript를 활성화해야 합성 검증을 실행할 수 있습니다.</noscript>
+  <section id="routes" aria-labelledby="route-title">
+    <div class="route-controls">
+      <div class="spread"><h2 id="route-title">크레딧 자동 선택</h2><span class="tag">유료 전환 차단</span></div>
+      <div class="inputs">
+        <label>개발 세션 유형<select id="session"></select></label>
+        <label>요청 종류<select id="intent">
+          <option value="local">합성 데이터 검증</option>
+          <option value="external">외부 AI 보조 검토</option>
+          <option value="private">비공개 코드 검토</option>
+          <option value="retry">실패한 요청 재시도</option>
+        </select></label>
+      </div>
+    </div>
+    <div class="decision" role="status" aria-live="polite">
+      <small>선택 결과</small><strong id="route"></strong><p id="reason"></p>
+    </div>
+  </section>
+  <p id="scope-note">지갑 조회와 외부 전송은 꺼져 있습니다. 세션을 바꾸면 관련 합성 사례가 선택됩니다.</p>
+  <section id="lab" class="grid" aria-label="합성 규칙 검증">
+    <aside>
+      <div class="spread"><h2>검토 사례</h2><span class="num">05</span></div>
+      <div id="selector" role="group" aria-label="사례 선택"></div>
+      <div class="rating">
+        <div class="spread"><label for="progress">통과</label><span id="tested" aria-live="polite">0 / 5</span></div>
+        <progress id="progress" max="5" value="0"></progress>
+      </div>
+    </aside>
+    <article>
+      <div class="spread"><small id="sectionNo"></small><span class="tag" id="match"></span></div>
+      <h2 id="title"></h2><p id="given"></p>
+      <div id="steps"></div>
+      <div class="expect"><small>판정 기준</small><strong id="rule"></strong></div>
+      <details><summary>합성 사례 원문</summary><p id="original" lang="en"></p></details>
+      <div class="actions">
+        <button id="verify" disabled>이 사례 검증</button>
+        <button id="all" class="secondary" disabled>5건 모두 검증</button>
+      </div>
+      <div id="result" role="status" aria-live="polite"></div>
+    </article>
+  </section>
+  <section id="scope">
+    <h2>검증 범위</h2>
+    <p>이 웹 버전은 합성 입력으로 브라우저의 규칙을 계산합니다. 실제 개발 세션 실행 기록, MCP 서버, 외부 모델 및 결제 상태는 연결되지 않습니다. 별도 로컬 도구에서 무료 전용 한도와 권한을 확인한 경우에만 외부 검토를 진행할 수 있습니다.</p>
+  </section>
+  <footer class="spread"><span>SoftAccess Review · Web</span><span>새로고침하면 이 창의 검증 기록이 초기화됩니다.</span></footer>
+</main></body></html>
