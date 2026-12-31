@@ -83,7 +83,6 @@ python3 -m http.server 8000   # 이 폴더에서 실행 후 http://localhost:800
 
 - 계정, API 접근, 데이터 수집이 없습니다. 입력은 화면 안의 선택뿐이고 서버로
   나가지 않습니다.
-- 이 저장소의 자체 코드에는 아직 라이선스 파일이 없습니다 — 재사용 조건은
-  관리자의 라이선스 결정을 기다립니다.
+- 이 저장소의 자체 코드는 Apache-2.0 라이선스입니다(`LICENSE`).
 - 번들된 Pretendard 글꼴은 SIL Open Font License 1.1을 따릅니다
   (`fonts/OFL.txt`, Reserved Font Name "Pretendard").
